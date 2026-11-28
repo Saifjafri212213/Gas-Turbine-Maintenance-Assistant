@@ -28,8 +28,9 @@ load_dotenv()
 
 # Embedding model constant (easy to swap between models/gemini-embedding-001 and models/embedding-001)
 EMBED_MODEL = "models/gemini-embedding-001"
-PDF_PATH = "data/GER-3620-P.pdf"
-DB_DIR = "db"
+ROOT_DIR = os.path.dirname(__file__)
+PDF_PATH = os.path.join(ROOT_DIR, "data", "GER-3620-P.pdf")
+DB_DIR = os.path.join(ROOT_DIR, "db")
 COLLECTION_NAME = "ger3620"
 
 
