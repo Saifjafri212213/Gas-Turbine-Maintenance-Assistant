@@ -7,3 +7,5 @@ langchain-google-genai==2.0.*
 langchain-chroma==0.1.*
 chromadb==0.5.*
 pypdf==5.0.*
+fastapi==0.117.1
+uvicorn==0.34.0
