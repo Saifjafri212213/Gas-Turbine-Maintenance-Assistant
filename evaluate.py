@@ -11,7 +11,6 @@ Run it:
 
 import os
 import re
-from ask import answer_question
 
 QUESTIONS = [
     "What are the three main types of inspection?",
@@ -53,6 +52,8 @@ def parse_answer_and_reference(raw_response: str):
 
 
 def main():
+    from ask import answer_question
+
     print("=" * 75)
     print("Gas Turbine Maintenance Assistant - Running 5 Evaluation Questions")
     print("=" * 75)
