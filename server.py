@@ -17,8 +17,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import uvicorn
 
-from ask import answer_question
-from evaluate import parse_answer_and_reference, QUESTIONS
+from evaluate import parse_answer_and_reference
 
 app = FastAPI(title="Gas Turbine Maintenance Assistant")
 
@@ -38,7 +37,14 @@ def handle_ask(req: QueryRequest):
     q = req.question.strip()
     if not q:
         raise HTTPException(status_code=400, detail="Question cannot be empty.")
-    
+
+    if not os.getenv("GEMINI_API_KEY"):
+        raise HTTPException(status_code=503, detail="Gemini API key is not configured.")
+    if not os.path.isdir(os.path.join(os.path.dirname(__file__), "db")):
+        raise HTTPException(status_code=503, detail="The document index has not been built.")
+
+    from ask import answer_question
+
     raw = answer_question(q)
     answer, reference = parse_answer_and_reference(raw)
     
@@ -84,7 +90,7 @@ def get_preset_questions():
 
 @app.get("/api/results")
 def get_evaluation_results():
-    answers_path = os.path.join("results", "answers.md")
+    answers_path = os.path.join(os.path.dirname(__file__), "results", "answers.md")
     if os.path.exists(answers_path):
         with open(answers_path, "r", encoding="utf-8") as f:
             content = f.read()
@@ -93,7 +99,6 @@ def get_evaluation_results():
 
 # Mount UI static files
 UI_DIR = os.path.join(os.path.dirname(__file__), "ui")
-os.makedirs(UI_DIR, exist_ok=True)
 
 @app.get("/")
 def serve_index():
