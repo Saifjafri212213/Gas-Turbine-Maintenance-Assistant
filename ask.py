@@ -26,7 +26,7 @@ load_dotenv()
 
 # Embedding model constant (matches ingest.py)
 EMBED_MODEL = "models/gemini-embedding-001"
-DB_DIR = "db"
+DB_DIR = os.path.join(os.path.dirname(__file__), "db")
 COLLECTION_NAME = "ger3620"
 
 # 1. EMBEDDINGS - configured identically to ingest.py so queries map to the same vector space
